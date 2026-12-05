@@ -1,6 +1,7 @@
 # Dataset-Titanic
 Study of the titanic's data calculating:
-1 Difference beetwenn male and woman.
-2 People who survived vs people who died and change possible NaN
-3 Media degli anni.
-4 Who died or survived beetween male and woman 
+
+1 Number of passenger beetween males and womans.
+2 Number of survivors vs number of dead.
+3 Number of dead and number of survivors beetween males and womans.
+4 Age of passenger x number of passenger.
