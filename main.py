@@ -69,3 +69,26 @@ plt.yticks(np.arange(0, 130, 10))   # un numero ogni 10, da 0 a 120
 plt.bar_label(hist1[2]) # per vedere i numeri sopra le barre
 
 plt.show()
+
+#5 Class type beetwen passengers.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("titanic.csv")
+
+#5 Class type beetwen passengers.
+prima_classe = df[df["Pclass"] == 1]
+seconda_classe = df[df["Pclass"] == 2]
+terza_classe = df[df["Pclass"] == 3]
+passenger_id = df["PassengerId"]
+
+class_bar = plt.bar(["First Class", "Second Class", "Third Class", "All Passengers"], [len(prima_classe), len(seconda_classe), len(terza_classe), len(passenger_id)])
+
+plt.title("Class type beetwen passengers")
+plt.xlabel("Class type")
+plt.ylabel("Number of passenger")
+plt.yticks(np.arange(0, 910, 50))
+plt.bar_label(class_bar)
+
+plt.show()
