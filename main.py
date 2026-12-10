@@ -70,12 +70,6 @@ plt.bar_label(hist1[2]) # per vedere i numeri sopra le barre
 
 plt.show()
 
-#5 Class type beetwen passengers.
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.read_csv("titanic.csv")
 
 #5 Class type beetwen passengers.
 prima_classe = df[df["Pclass"] == 1]
@@ -90,5 +84,39 @@ plt.xlabel("Class type")
 plt.ylabel("Number of passenger")
 plt.yticks(np.arange(0, 910, 50))
 plt.bar_label(class_bar)
+
+plt.show()
+
+
+#6 Number of survivors in relation of classes.
+prima_classe_vivi = df[(df["Pclass"] == 1) & (df["Survived"] == 1)]
+seconda_classe_vivi = df[(df["Pclass"] == 2) & (df["Survived"] == 1)]
+terza_classe_vivi = df[(df["Pclass"] == 3) & (df["Survived"] == 1)]
+
+prima_classe = df[df["Pclass"] == 1]
+seconda_classe = df[df["Pclass"] == 2]
+terza_classe = df[df["Pclass"] == 3]
+
+figure, axes = plt.subplots(1,3)
+
+bar_prima_classe_vivi = axes[0].bar(["First Class Survivors", "Passengers in First Class"], [len(prima_classe_vivi), len(prima_classe)])
+axes[0].bar_label(bar_prima_classe_vivi)
+axes[0].set_title("Number of Survivors in First Class")
+axes[0].set_ylabel("Numbers")
+axes[0].set_yticks(np.arange(0, 240, 20))
+
+
+bar_seconda_classe_vivi = axes[1].bar(["Second Class Survivors",  "Passengers in Second Class"], [len(seconda_classe_vivi), len(seconda_classe)])
+axes[1].bar_label(bar_seconda_classe_vivi)
+axes[1].set_title("Number of Survivors in Second Class")
+axes[1].set_ylabel("Numbers")
+axes[1].set_yticks(np.arange(0, 220, 20))
+
+
+bar_terza_classe_vivi = axes[2].bar(["Third Class Survivors",  "Passengers in Third Class"], [len(terza_classe_vivi), len(terza_classe)])
+axes[2].bar_label(bar_terza_classe_vivi)
+axes[2].set_title("Number of Survivors in Third Class")
+axes[2].set_ylabel("Numbers")
+axes[2].set_yticks(np.arange(0, 550, 50))
 
 plt.show()
